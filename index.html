@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resep Makanan - Website Lengkap</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Custom CSS inline */
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+        .table th, .table td {
+            vertical-align: middle;
+        }
+        footer {
+            margin-top: auto;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dengan Navigasi -->
+    <header class="bg-primary text-white">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#" onclick="showPage('home')">Resep Makanan</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('home')">Beranda</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('add')">Tambah Resep</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Halaman Home -->
+    <div id="home" class="page active container my-5">
+        <h1 class="text-center mb-4">Daftar Resep Makanan</h1>
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>No</th>
+                    <th>Nama Resep</th>
+                    <th>Kategori</th>
+                    <th>Waktu Masak</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Nasi Goreng</td>
+                    <td>Makanan Utama</td>
+                    <td>15 menit</td>
+                    <td><a href="#" onclick="showRecipe(1)" class="btn btn-primary btn-sm">Lihat Detail</a></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Ayam Bakar</td>
+                    <td>Makanan Utama</td>
+                    <td>30 menit</td>
+                    <td><a href="#" onclick="showRecipe(2)" class="btn btn-primary btn-sm">Lihat Detail</a></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Kue Brownies</td>
+                    <td>Dessert</td>
+                    <td>45 menit</td>
+                    <td><a href="#" onclick="showRecipe(3)" class="btn btn-primary btn-sm">Lihat Detail</a></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="text-center mt-4">
+            <a href="#" onclick="showPage('add')" class="btn btn-success">Tambah Resep Baru</a>
+        </div>
+    </div>
+
+    <!-- Halaman Detail Resep -->
+    <div id="recipe" class="page container my-5">
+        <h1 id="recipeTitle">Nasi Goreng</h1>
+        <p><strong>Kategori:</strong> <span id="recipeCategory">Makanan Utama</span></p>
+        <p><strong>Waktu Masak:</strong> <span id="recipeTime">15 menit</span></p>
+        <h3>Bahan-bahan:</h3>
+        <ul id="recipeIngredients">
+            <li>2 piring nasi putih</li>
+            <li>2 butir telur</li>
+            <li>100g ayam cincang</li>
+            <li>Bumbu: bawang putih, kecap, garam</li>
+        </ul>
+        <h3>Cara Membuat:</h3>
+        <ol id="recipeInstructions">
+            <li>Tumis bawang putih hingga harum.</li>
+            <li>Masukkan telur dan ayam, aduk rata.</li>
+            <li>Tambahkan nasi dan bumbu, aduk hingga matang.</li>
+        </ol>
+        <a href="#" onclick="showPage('home')" class="btn btn-secondary">Kembali ke Beranda</a>
+    </div>
+
+    <!-- Halaman Tambah Resep -->
+    <div id="add" class="page container my-5">
+        <h1 class="text-center mb-4">Tambah Resep Baru</h1>
+        <form id="recipeForm">
+            <div class="mb-3">
+                <label for="recipeName" class="form-label">Nama Resep</label>
+                <input type="text" class="form-control" id="recipeName" required>
+            </div>
+            <div class="mb-3">
+                <label for="category" class="form-label">Kategori</label>
+                <select class="form-select" id="category" required>
+                    <option value="">Pilih Kategori</option>
+                    <option value="Makanan Utama">Makanan Utama</option>
+                    <option value="Dessert">Dessert</option>
+                    <option value="Minuman">Minuman</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="cookTime" class="form-label">Waktu Masak (menit)</label>
+                <input type="number" class="form-control" id="cookTime" required>
+            </div>
+            <div class="mb-3">
+                <label for="ingredients" class="form-label">Bahan-bahan</label>
+                <textarea class="form-control" id="ingredients" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="instructions" class="form-label">Cara Membuat</label>
+                <textarea class="form-control" id="instructions" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan Resep</button>
+            <a href="#" onclick="showPage('home')" class="btn btn-secondary ms-2">Batal</a>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p>&copy; 2025 Resep Makanan. Unklab .</p>
+    </footer>
+
+    <!-- Bootstrap JS dan jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data resep sederhana (simulasi database)
+        const recipes = {
+            1: {
+                title: "Nasi Goreng",
+                category: "Makanan Utama",
+                time: "15 menit",
+                ingredients: ["2 piring nasi putih", "2 butir telur", "100g ayam cincang", "Bumbu: bawang putih, kecap, garam"],
+                instructions: ["Tumis bawang putih hingga harum.", "Masukkan telur dan ayam, aduk rata.", "Tambahkan nasi dan bumbu, aduk hingga matang."]
+            },
+            2: {
+                title: "Ayam Bakar",
+                category: "Makanan Utama",
+                time: "30 menit",
+                ingredients: ["500g ayam", "Bumbu marinasi: kecap, bawang putih, jahe"],
+                instructions: ["Marinasi ayam dengan bumbu.", "Bakar ayam hingga matang.", "Sajikan dengan sambal."]
+            },
+            3: {
+                title: "Kue Brownies",
+                category: "Dessert",
+                time: "45 menit",
+                ingredients: ["200g coklat", "100g tepung", "2 butir telur", "Gula"],
+                instructions: ["Lelehkan coklat.", "Campur bahan lain.", "Panggang hingga matang."]
+            }
+        };
+
+        // Fungsi untuk menampilkan halaman
+        function showPage(pageId) {
+            $('.page').removeClass('active');
+            $('#' + pageId).addClass('active');
+        }
+
+        // Fungsi untuk menampilkan detail resep
+        function showRecipe(id) {
+            const recipe = recipes[id];
+            if (recipe) {
+                $('#recipeTitle').text(recipe.title);
+                $('#recipeCategory').text(recipe.category);
+                $('#recipeTime').text(recipe.time);
+                $('#recipeIngredients').html(recipe.ingredients.map(item => `<li>${item}</li>`).join(''));
+                $('#recipeInstructions').html(recipe.instructions.map(step => `<li>${step}</li>`).join(''));
+                showPage('recipe');
+            }
+        }
+
+        // Validasi dan submit form tambah resep
+        $('#recipeForm').on('submit', function(e) {
+            e.preventDefault();
+            alert('Resep berhasil ditambahkan!');
+            $(this)[0].reset();
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
